@@ -1,63 +1,44 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { useReducedMotion } from "motion/react";
+import { useEffect, useState } from "react";
+
+import { useScrollReveal } from "@/lib/use-scroll-reveal";
 
 export function CountUp({
   value,
   suffix = "",
   duration = 1600,
+  className,
 }: {
   value: number;
   suffix?: string;
   duration?: number;
+  className?: string;
 }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const [display, setDisplay] = useState(0);
-  const [started, setStarted] = useState(false);
-  const reduceMotion = useReducedMotion();
-  const shown = reduceMotion ? value : display;
+  const { ref, state } = useScrollReveal<HTMLSpanElement>({
+    rootMargin: "100000px 0px -40px 0px",
+  });
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    const node = ref.current;
-    if (!node) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]?.isIntersecting) {
-          setStarted(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.4 },
-    );
-
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (!started || reduceMotion) return;
-
+    if (state !== "shown") return;
     let frame = 0;
     const start = performance.now();
-
     const tick = (now: number) => {
-      const progress = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setDisplay(Math.round(eased * value));
-      if (progress < 1) {
-        frame = requestAnimationFrame(tick);
-      }
+      const next = Math.min(Math.max((now - start) / duration, 0), 1);
+      setProgress(1 - Math.pow(1 - next, 3));
+      if (next < 1) frame = requestAnimationFrame(tick);
     };
-
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [started, value, duration, reduceMotion]);
+  }, [state, duration]);
+
+  // The real value is shown until the counter is known to be below the fold.
+  const display = state === "static" ? value : Math.round(value * progress);
 
   return (
-    <span ref={ref} aria-label={`${value}${suffix}`}>
-      {shown}
+    <span ref={ref} className={className} aria-label={`${value}${suffix}`}>
+      {display}
       {suffix}
     </span>
   );

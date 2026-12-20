@@ -92,6 +92,7 @@ export const site = {
 } as const;
 
 export const navigation = [
+  { label: "Home", href: "/" },
   { label: "Treatments", href: "/implants" },
   { label: "Our Practice", href: "/about" },
   { label: "In-House Lab", href: "/implants/in-house-lab" },

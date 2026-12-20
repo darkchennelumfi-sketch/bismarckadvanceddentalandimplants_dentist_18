@@ -43,6 +43,7 @@ export function MobileNav() {
         <nav aria-label="Mobile" className="mt-10">
           <ul className="space-y-1 border-t border-ink/10 pt-4">
             {[
+              { label: "Home", href: "/" },
               { label: "Treatments", href: "/implants" },
               { label: "Our Practice", href: "/about" },
               { label: "In-House Lab", href: "/implants/in-house-lab" },

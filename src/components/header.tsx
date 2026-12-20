@@ -13,6 +13,8 @@ import { ServiceIcon } from "@/components/service-icon";
 import { dentalServices, implantServices } from "@/data/services";
 import { site } from "@/data/site";
 
+const homeItem = { label: "Home", href: "/" };
+
 const navItems = [
   { label: "Our Practice", href: "/about" },
   { label: "In-House Lab", href: "/implants/in-house-lab" },
@@ -109,10 +111,16 @@ export function Header() {
           <Logo />
 
           <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+            <Link
+              href={homeItem.href}
+              className="whitespace-nowrap rounded-full px-2.5 py-2 text-[12px] font-semibold text-ink/75 transition-colors hover:text-ink xl:px-3"
+            >
+              {homeItem.label}
+            </Link>
             <div className="group relative">
               <Link
                 href="/implants"
-                className="inline-flex items-center gap-1 rounded-full px-3 py-2 text-[12px] font-semibold text-ink/75 transition-colors hover:text-ink xl:px-4"
+                className="inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2 text-[12px] font-semibold text-ink/75 transition-colors hover:text-ink xl:px-3"
               >
                 Treatments
                 <ChevronDown className="size-3.5 transition-transform duration-300 group-hover:rotate-180" />
@@ -149,7 +157,7 @@ export function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="rounded-full px-3 py-2 text-[12px] font-semibold text-ink/75 transition-colors hover:text-ink xl:px-4"
+                className="whitespace-nowrap rounded-full px-2.5 py-2 text-[12px] font-semibold text-ink/75 transition-colors hover:text-ink xl:px-3"
               >
                 {item.label}
               </Link>
